@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Frame43</title>
+  </head>
+  <body>
+    <header class="brand">
+      <img src="../assets/icons/icon-48.png" alt="" />
+      <div>
+        <strong>Frame43</strong>
+        <span>Умное кадрирование</span>
+      </div>
+      <label class="toggle" aria-label="Включить Frame43">
+        <input id="enabled" type="checkbox" />
+        <span class="toggle-track"></span>
+      </label>
+    </header>
+
+    <main>
+      <section class="setting-row">
+        <div>
+          <span class="setting-label">Формат</span>
+          <small>Соотношение кадра</small>
+        </div>
+        <select id="ratio" aria-label="Формат кадра">
+          <option value="4:3">4:3</option>
+          <option value="5:4">5:4</option>
+        </select>
+      </section>
+
+      <section class="status-card" aria-live="polite">
+        <div class="status-heading">
+          <span id="state-dot"></span>
+          <strong id="state-title">Проверка плеера</strong>
+        </div>
+        <p id="status">Загрузка…</p>
+        <div id="metrics" class="metrics" hidden>
+          <div><span>Источник</span><strong id="metric-source">—</strong></div>
+          <div><span>Режим</span><strong id="metric-mode">—</strong></div>
+          <div><span>Кадр</span><strong id="metric-target">—</strong></div>
+          <div><span>AI</span><strong id="metric-ai">—</strong></div>
+        </div>
+        <details class="details">
+          <summary>Диагностика</summary>
+          <p id="state-details">Ожидание данных…</p>
+        </details>
+      </section>
+
+      <section class="pan-section">
+        <span class="section-title">Ручная коррекция</span>
+        <div class="controls">
+          <button id="left" type="button" aria-label="Сдвинуть кадр влево">←</button>
+          <button id="center" type="button">По центру</button>
+          <button id="right" type="button" aria-label="Сдвинуть кадр вправо">→</button>
+        </div>
+      </section>
+
+      <section class="privacy-section">
+        <label class="consent-row">
+          <input id="error-reporting" type="checkbox" />
+          <span>
+            <strong>Локальный журнал ошибок</strong>
+            <small>Ничего не отправляется автоматически</small>
+          </span>
+        </label>
+        <div class="report-actions">
+          <button id="copy-report" type="button">Копировать отчёт</button>
+          <button id="clear-report" type="button">Очистить</button>
+        </div>
+        <p id="report-status">Журнал выключен</p>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "frame43",
+  "version": "0.25.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.0.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.0.300",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,17 @@
+# Local dependencies and build output
+node_modules/
+dist/
+.npm-cache/
+.tmp/
+
+# Store preparation assets are not part of the extension source
+store-assets/
+
+# Keep only the current public release package
+releases/*.zip
+!releases/Frame43-MVP-0.25.0.zip
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+*.log

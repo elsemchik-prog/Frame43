@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Frame43",
+  "version": "0.25.0",
+  "description": "Локальное интеллектуальное кадрирование YouTube в 4:3 и 5:4.",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": [
+        "vendor/mediapipe/wasm/vision_wasm_internal.js",
+        "vendor/mediapipe/vision_bundle.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["vendor/mediapipe/wasm/*", "assets/models/*"],
+      "matches": ["https://www.youtube.com/*"]
+    }
+  ]
+}
